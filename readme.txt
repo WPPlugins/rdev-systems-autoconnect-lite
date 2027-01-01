@@ -4,7 +4,7 @@ Tags: car dealer, car dealership, car listing, vehicles, inventory
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,10 @@ A vehicle that you added by hand and that is also in your stock system will be o
 6. The page of a vehicle in the dark style.
 
 == Changelog ==
+
+= 2.0.2 =
+* Vehicle page: the photos are now shown at the top.
+* Vehicle page: details are no longer listed twice.
 
 = 2.0.1 =
 * First public release.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RdeV-Systems AutoConnect Lite
  * Description:       Show your cars for sale on your WordPress website: add vehicles by hand, with photos, a stock overview and a page for every vehicle.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            RdeV-Systems
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AUTOFLOW_LITE_VERSION', '2.0.1' );
+define( 'AUTOFLOW_LITE_VERSION', '2.0.2' );
 define( 'AUTOFLOW_LITE_FILE', __FILE__ );
 define( 'AUTOFLOW_LITE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTOFLOW_LITE_URL', plugin_dir_url( __FILE__ ) );

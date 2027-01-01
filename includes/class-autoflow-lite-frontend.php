@@ -349,35 +349,38 @@ class AutoFlow_Lite_Frontend {
 	 * @return string
 	 */
 	private static function vehicle( $id ) {
-		$html = '<div class="autoflow-lite-vehicle' . ( wp_is_block_theme() ? ' alignwide' : '' ) . ( AutoFlow_Lite_Settings::is_dark() ? ' autoflow-lite-dark' : '' ) . '"><div class="autoflow-lite-head">';
+		$html = '<div class="autoflow-lite-vehicle' . ( wp_is_block_theme() ? ' alignwide' : '' ) . ( AutoFlow_Lite_Settings::is_dark() ? ' autoflow-lite-dark' : '' ) . '">';
+
+		// The photos come first: that is what a visitor wants to see.
+		$main = self::gallery( $id ) . '<div class="autoflow-lite-head">';
 
 		$version = AutoFlow_Lite_Vehicle::get( $id, 'type' );
 		$title   = html_entity_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES, 'UTF-8' );
 		if ( '' !== $version && false === strpos( $title, html_entity_decode( $version, ENT_QUOTES, 'UTF-8' ) ) ) {
-			$html .= '<p class="autoflow-lite-version">' . esc_html( $version ) . '</p>';
+			$main .= '<p class="autoflow-lite-version">' . esc_html( $version ) . '</p>';
 		}
 		if ( (float) AutoFlow_Lite_Vehicle::get( $id, 'verkoopprijs_particulier' ) > 0 ) {
-			$html .= '<p class="autoflow-lite-label">' . esc_html__( 'Asking price', 'rdev-systems-autoconnect-lite' ) . '</p>';
+			$main .= '<p class="autoflow-lite-label">' . esc_html__( 'Asking price', 'rdev-systems-autoconnect-lite' ) . '</p>';
 		}
-		$html .= '<p class="autoflow-lite-price">' . esc_html( AutoFlow_Lite_Vehicle::price( $id ) ) . '</p></div>';
+		$main .= '<p class="autoflow-lite-price">' . esc_html( AutoFlow_Lite_Vehicle::price( $id ) ) . '</p></div>';
 
 		$facts = AutoFlow_Lite_Vehicle::specs( $id, array( 'bouwjaar', 'tellerstand', 'brandstof', 'transmissie', 'vermogen_motor_pk' ) );
 		if ( $facts ) {
-			$html .= '<ul class="autoflow-lite-facts">';
+			$main .= '<ul class="autoflow-lite-facts">';
 			foreach ( $facts as $label => $value ) {
-				$html .= '<li><span class="autoflow-lite-label">' . esc_html( $label ) . '</span><strong>' . esc_html( $value ) . '</strong></li>';
+				$main .= '<li><span class="autoflow-lite-label">' . esc_html( $label ) . '</span><strong>' . esc_html( $value ) . '</strong></li>';
 			}
-			$html .= '</ul>';
+			$main .= '</ul>';
 		}
 
-		$main        = self::gallery( $id );
 		$description = AutoFlow_Lite_Vehicle::description( $id );
 		if ( '' !== $description ) {
 			$main .= '<div class="autoflow-lite-panel autoflow-lite-description"><h2>' . esc_html__( 'Description', 'rdev-systems-autoconnect-lite' ) . '</h2>' . wpautop( esc_html( $description ) ) . '</div>';
 		}
 
+		// Only what the tiles above do not show yet.
 		$side  = '';
-		$specs = AutoFlow_Lite_Vehicle::specs( $id );
+		$specs = AutoFlow_Lite_Vehicle::specs( $id, array( 'carrosserie', 'basiskleur', 'aantal_deuren' ) );
 		if ( $specs ) {
 			$side .= '<h2>' . esc_html__( 'Key facts', 'rdev-systems-autoconnect-lite' ) . '</h2><dl class="autoflow-lite-specs">';
 			foreach ( $specs as $label => $value ) {
